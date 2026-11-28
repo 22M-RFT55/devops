@@ -17,4 +17,22 @@ spec:
           image: ghcr.io/22m-rft55/guestbook:v1
           ports:
             - containerPort: 5000
-
+          envFrom:
+            - configMapRef:
+                name: guestbook-config
+            - secretRef:
+                name: guestbook-secret
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3

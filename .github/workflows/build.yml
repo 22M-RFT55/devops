@@ -33,7 +33,7 @@ jobs:
       - name: 코드 검사 (Lint)
         run: |
           pip install ruff
-          ruff check . --select=E9, F
+          ruff check . --select=E9,F
       - name : 앱 동작 테스트
         env:
           REDIS_HOST: ''

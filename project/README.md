@@ -42,10 +42,9 @@ minikube service guestbook
 
 ## 설정
 
-- APP_TITLE 수정
 - replicas 2개 -> 3개
 - 포트 번호 변경
-- ConfigMap 사용해서 THEME_COLOR 변경
+- ConfigMap 사용해서 `APP_TITLE`, `THEME_COLOR` 변경
 - livenessProbe 실패 후 원복 해보기
 
 ## 트러블슈팅 기록
